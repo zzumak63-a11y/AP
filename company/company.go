@@ -7,7 +7,6 @@ import (
 type Employee interface {
 	GetDetails() string
 }
-
 type FullTimeEmployee struct {
 	ID            uint64
 	Name          string

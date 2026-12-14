@@ -10,7 +10,6 @@ type Book struct {
 	Author     string
 	IsBorrowed bool
 }
-
 type Library struct {
 	books map[string]Book
 }
@@ -18,7 +17,6 @@ type Library struct {
 func NewLibrary() *Library {
 	return &Library{books: make(map[string]Book)}
 }
-
 func (l *Library) AddBook(b Book) error {
 	_, exists := l.books[b.ID]
 	if exists {
@@ -50,3 +48,4 @@ func (l *Library) ReturnBook(id string) error {
 	b.IsBorrowed = false
 	l.books[id] = b
 	return nil
+}

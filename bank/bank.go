@@ -15,7 +15,6 @@ type BankAccount struct {
 func NewBankAccount(number string, holder string) *BankAccount {
 	return &BankAccount{AccountNumber: number, HolderName: holder}
 }
-
 func (a *BankAccount) Deposit(amount float64) error {
 	if amount <= 0 {
 		return errors.New("deposit amount must be greater than 0")
