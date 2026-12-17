@@ -1,6 +1,7 @@
 package shapes
 
 import (
+	"fmt"
 	"math"
 )
 
@@ -26,4 +27,46 @@ type Circle struct {
 
 func (c Circle) Area() float64 {
 	return math.Pi * c.Radius * c.Radius
+}
+func (c Circle) Perimeter() float64 {
+	return 2 * math.Pi * c.Radius
+}
+
+type Square struct {
+	Side float64
+}
+
+func (s Square) Area() float64 {
+	return s.Side * s.Side
+}
+func (s Square) Perimeter() float64 {
+	return 4 * s.Side
+}
+
+type Triangle struct {
+	SideA float64
+	SideB float64
+	SideC float64
+}
+
+func (t Triangle) Area() float64 {
+	p := t.Perimeter() / 2
+	return math.Sqrt(p * (p - t.SideA) * (p - t.SideB) * (p - t.SideC))
+}
+func (t Triangle) Perimeter() float64 {
+	return t.SideA + t.SideB + t.SideC
+}
+func Run() {
+	list := []Shape{
+		Rectangle{Width: 3, Height: 4},
+		Circle{Radius: 1},
+		Square{Side: 2},
+		Triangle{SideA: 3, SideB: 4, SideC: 5},
+	}
+	names := []string{"Rectangle", "Circle", "Square", "Triangle"}
+	fmt.Println()
+	fmt.Println("=== Shapes ===")
+	for i, s := range list {
+		fmt.Printf("%s area: %.2f perimeter: %.2f\n", names[i], s.Area(), s.Perimeter())
+	}
 }
